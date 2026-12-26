@@ -451,6 +451,7 @@ bool active();
 void tick(double now);  // UI fiber, every frame: the hotkey, and stops it on arrival or when you take over
 }  // namespace vautodrive
 namespace vehicles {
+extern bool boostHotkeyEnabled;  // leave the pad buttons to the game while disabled
 int buildSpawner();
 int buildOptions();
 void tick(double now);
