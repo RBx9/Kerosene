@@ -2832,7 +2832,14 @@ bool hotkeyPressed(Hotkey h) {
     if (textInputActive() || g_capturing) return false;
     const int vk = hotkey(h);  // looked up once: it isn't free, and this runs for every hotkey every frame
     // While flying with noclip, its speed keys change the speed: a hotkey on one of them waits (its pad combo doesn't).
-    if (h != Hotkey::ReloadPlugins && keyPressed(vk) && !noclip::ownsKey(vk) && !spooner::ownsKey(vk)) {  // ViceHook runs its own reload key
+    // Speed Boost also works with the menu open. Leave navigation to the menu, as for pad combos below.
+    bool menuKeyReserved = false;
+    if (h == Hotkey::SpeedBoost && isOpen() && keyPressed(vk)) {
+        menuKeyReserved = vk == VK_OEM_2 || vk == VK_DIVIDE || vk == VK_ADD || vk == hotkey(Hotkey::FavoriteRow);
+        for (int key : kMenuNavKeys)
+            if (vk == key) menuKeyReserved = true;
+    }
+    if (h != Hotkey::ReloadPlugins && !menuKeyReserved && keyPressed(vk) && !noclip::ownsKey(vk) && !spooner::ownsKey(vk)) {  // ViceHook runs its own reload key
         // larp-more-better's Ctrl+F12 (its bug bundle) is its own, not an F12 for a hotkey (0.13.1); Suspect Classic's too
         if (!(vk == VK_F12 && (keyMods(VK_F12) & kModCtrl) && (underLarpMoreBetter() || layer() == Layer::Suspect))) return true;
     }
@@ -5398,8 +5405,11 @@ bool runItem(Item& it) {
 bool hotkeyUsesKey(int vk) {
     if (vk <= 0 || vk >= 256) return false;
     if (noclip::ownsKey(vk)) return true;  // the Noclip speed keys are a hotkey's only while flying
-    for (int j = 0; j < int(Hotkey::Count); ++j)
+    for (int j = 0; j < int(Hotkey::Count); ++j) {
+        if (Hotkey(j) == Hotkey::SpeedBoost && isOpen() && (vk == VK_OEM_2 || vk == VK_DIVIDE || vk == VK_ADD))
+            continue;  // Search and Favorites still receive their keys while browsing.
         if (!noclipSpeedKey(Hotkey(j)) && hotkey(Hotkey(j)) == vk) return true;
+    }
     return false;
 }
 

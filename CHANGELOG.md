@@ -1,5 +1,11 @@
 # Kerosene changelog
 
+## RBx9 combined branch (unreleased, based on 0.15.5-alpha)
+
+- Speed Boost now uses the same vehicle classes as the menu action, including planes and boats in water.
+- The shortcut works while browsing the menu. Navigation, text input and binding capture retain priority.
+- Existing bindings and strength settings are unchanged. The shortcut remains disabled and unbound by default.
+
 Kerosene was called Vice VI up to 0.4.2-alpha; entries before 0.5.0 use the old names.
 
 Versions follow MAJOR.MINOR.PATCH with a tag while in development (`-alpha`, `-beta`). The version lives in

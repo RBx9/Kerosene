@@ -1,5 +1,10 @@
 # Kerosene v0.15.5-alpha
 
+**RBx9 combined development branch** — Includes wardrobe auto-restore, siren and nitrous controls, and adjustable Speed Boost.
+Under Vehicle > Performance, enable Speed Boost Hotkey and choose a binding in Settings > Hotkeys.
+It starts disabled and unbound. The driver can use it with the menu open or closed, including in aircraft and boats.
+Menu navigation takes priority. Speed Boost Strength sets both the shortcut and menu action (1–50 m/s, default 15).
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/eb4a60bf-39e7-4843-a749-6da4acd803c0" alt="Kerosene.gg" width="55%">
 </p>

@@ -1475,9 +1475,8 @@ void tick(double now) {
         if (vehicleJump(now, &why) == VJumpNo::Other) util::notify("%s", why.c_str());
     }
     Vehicle v = game::vehicle();
-    if (boostHotkeyEnabled && ui::hotkeyPressed(ui::Hotkey::SpeedBoost) && !ui::isOpen() && game::exists(v) &&
-        VEHICLE::GET_PED_IN_VEHICLE_SEAT(v, -1) == game::me() && !noclip::active() && !teleport::busy() &&
-        roadVehicle(game::modelOf(v)) && !ENTITY::IS_ENTITY_IN_WATER(v))
+    if (boostHotkeyEnabled && ui::hotkeyPressed(ui::Hotkey::SpeedBoost) && game::exists(v) &&
+        VEHICLE::GET_PED_IN_VEHICLE_SEAT(v, -1) == game::me() && !noclip::active() && !teleport::busy())
         speedBoost(v);
     if (!g_god && g_guarded.valid()) unguard();  // switched off by anything (a remembered option, a reset): on foot too
     vtuner::tick(now, v, v.valid() && roadVehicle(game::modelOf(v)));
