@@ -4,7 +4,7 @@
 
 - Speed Boost now uses the same vehicle classes as the menu action, including planes and boats in water.
 - The shortcut works while browsing the menu. Navigation, text input and binding capture retain priority.
-- Existing bindings and strength settings are unchanged. The shortcut remains disabled and unbound by default.
+- Existing bindings and strength settings are unchanged. Fresh installs default to L3 with the shortcut off. Reset Hotkeys restores L3 if free. Existing settings keep custom or cleared bindings.
 
 Kerosene was called Vice VI up to 0.4.2-alpha; entries before 0.5.0 use the old names.
 

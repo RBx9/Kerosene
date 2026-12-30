@@ -2,7 +2,7 @@
 
 **RBx9 combined development branch** — Includes wardrobe auto-restore, siren and nitrous controls, and adjustable Speed Boost.
 Under Vehicle > Performance, enable Speed Boost Hotkey and choose a binding in Settings > Hotkeys.
-It starts disabled and unbound. The driver can use it with the menu open or closed, including in aircraft and boats.
+It starts disabled. Fresh installs use L3 (left stick click), shared with the game's horn, siren and nitrous. Existing settings, including cleared bindings, are preserved. Reset Hotkeys restores L3 if free and turns the shortcut off. The driver can use it with the menu open or closed, including in aircraft and boats.
 Menu navigation takes priority. Speed Boost Strength sets both the shortcut and menu action (1–50 m/s, default 15).
 
 <p align="center">
